@@ -1,0 +1,53 @@
+<style>
+    .tabs-container { font-family: 'Segoe UI', sans-serif; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    .tab-buttons { display: flex; gap: 5px; margin-bottom: -1px; }
+    .tab-btn { padding: 10px 20px; background: #f0f0f0; border: 1px solid #ccc; cursor: pointer; border-radius: 5px 5px 0 0; }
+    .tab-btn.active { background: #065f46; color: white; border-bottom: 1px solid white; }
+    .tab-content { display: none; padding: 20px; border: 1px solid #ccc; border-radius: 0 5px 5px 5px; }
+    .tab-content.active { display: block; }
+    
+    .tabla-comparativa { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9em; }
+    .tabla-comparativa th { background: #065f46; color: white; padding: 10px; }
+    .tabla-comparativa td { border: 1px solid #ddd; padding: 8px; }
+</style>
+
+<div class="tabs-container">
+    <div class="tab-buttons">
+        <div class="tab-btn active" onclick="openTab(event, 'tab1')">Formal</div>
+        <div class="tab-btn" onclick="openTab(event, 'tab2')">Informal</div>
+        <div class="tab-btn" onclick="openTab(event, 'tab3')">Lucro vs Sin Lucro</div>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <h3>Organización Formal</h3>
+        <p>Es la estructura planeada, intencional y establecida por la ley o estatutos. Posee una jerarquía explícita y normas que definen quién manda, qué se hace y cómo se comunica la entidad.</p>
+        <ul><li>Autoridad delegada clara.</li><li>Manuales de funciones y procedimientos.</li><li>Objetivos institucionales definidos.</li></ul>
+        <p><strong>Ejemplo:</strong> Ministerio de Educación Nacional.</p>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <h3>Organización Informal</h3>
+        <p>Surge de manera espontánea a partir de las relaciones interpersonales y la interacción social de los miembros. No está escrita en los organigramas, pero tiene una influencia real sobre el comportamiento y la cultura de trabajo.</p>
+        <ul><li>Liderazgo basado en la afinidad.</li><li>Comunicación oral y rápida.</li><li>Normas sociales no escritas.</li></ul>
+        <p><strong>Ejemplo:</strong> Grupo de WhatsApp de vecinos de un barrio.</p>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <h3>Lucro vs Sin Ánimo de Lucro</h3>
+        <p>La diferencia radica en el destino de los excedentes financieros. Mientras la organización con lucro busca el retorno económico para sus dueños o accionistas, la organización sin lucro reinvierte el excedente en su misión social.</p>
+        <ul><li>Lucro: Rentabilidad financiera.</li><li>Sin lucro: Valor público/social.</li><li>Estructura de gobernanza distinta.</li></ul>
+        <p><strong>Ejemplos:</strong> Ecopetrol (Lucro) vs Fundación Pies de la Papa (Sin lucro).</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabId) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+
+
+
